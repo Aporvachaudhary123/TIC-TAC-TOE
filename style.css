@@ -1,0 +1,364 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: linear-gradient(
+        135deg,
+        #c8e4fa,
+        #e5f3fd,
+        #d3e9fa
+    );
+
+    font-family: 'Quicksand', sans-serif;
+}
+
+.container {
+    width: 390px;
+    padding: 35px 30px;
+    text-align: center;
+
+    background: #f8fcff;
+    border: 1px solid white;
+    border-radius: 30px;
+
+    box-shadow: 0 15px 40px rgba(65,125,175,0.16);
+}
+
+.decoration {
+    font-size: 32px;
+    color: #4787b8;
+    margin-bottom: 8px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    color: #4787b8;
+}
+
+.subtitle {
+    color: #7b9fbd;
+    font-size: 14px;
+    letter-spacing: 2px;
+    margin-top: 8px;
+}
+
+.players {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin: 28px 0 20px;
+}
+
+.player {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 10px 17px;
+
+    border-radius: 18px;
+    background: #edf5fc;
+    color: #789ab7;
+
+    font-size: 12px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.player.active {
+    background: #c5dced;
+    color: #386f9e;
+    border: 2px solid #6b9cc4;
+
+    box-shadow: 0 5px 15px #b4d4ed;
+    transform: translateY(-3px);
+}
+
+.symbol {
+    font-size: 23px;
+}
+
+.vs {
+    color: #789fbe;
+    font-size: 12px;
+}
+
+#status {
+    color: #4787b8;
+    font-weight: 700;
+    font-size: 17px;
+    margin-bottom: 22px;
+}
+
+.game {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.cell {
+    height: 90px;
+
+    border: 2px solid #6b9cc4;
+    border-radius: 20px;
+
+    background: #e2edf6;
+
+    font-family: 'Quicksand', sans-serif;
+    font-size: 38px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: 0.3s;
+
+    box-shadow: 0 4px 10px rgba(71,135,184,0.12);
+}
+
+.cell:hover:not(:disabled) {
+    background: #cfdfed;
+    border-color: #386f9e;
+
+    transform: translateY(-4px);
+
+    box-shadow: 0 6px 15px #b1c6da;
+}
+
+.cell.x {
+    color: #386f9e;
+}
+
+.cell.o {
+    color: #648bad;
+}
+
+.cell.winner {
+    background: #b9d5ea;
+    border: 3px solid #326b9b;
+
+    box-shadow: 0 0 20px #8eafcc;
+
+    animation: winnerGlow 0.6s infinite alternate;
+}
+
+@keyframes winnerGlow {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.08);
+    }
+}
+
+
+/* Restart Button */
+
+#reset {
+    margin-top: 28px;
+    padding: 13px 35px;
+
+    border: 2px solid #315f86;
+    border-radius: 25px;
+
+    background: linear-gradient(
+        135deg,
+        #386f9e,
+        #568dbb
+    );
+
+    color: white;
+
+    font-family: 'Quicksand', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: 0.3s;
+
+    box-shadow: 0 5px 12px rgba(50,107,155,0.25);
+}
+
+#reset:hover {
+    background: #2f638e;
+    transform: translateY(-3px);
+
+    box-shadow: 0 6px 18px rgba(50,107,155,0.4);
+}
+
+.footer {
+    margin-top: 25px;
+    color: #83a9c9;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+
+/* Winner Popup */
+
+.result-popup {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(49,91,125,0.45);
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 10;
+    backdrop-filter: blur(7px);
+}
+
+.result-popup.show {
+    display: flex;
+    animation: fadeIn 0.4s ease;
+}
+
+.popup-card {
+    width: 310px;
+    padding: 35px 25px;
+
+    text-align: center;
+    background: #f8fcff;
+
+    border-radius: 28px;
+
+    box-shadow: 0 15px 50px #709cbd55;
+
+    animation: popUp 0.5s ease;
+}
+
+.trophy {
+    font-size: 65px;
+    animation: bounce 0.8s infinite alternate;
+}
+
+.popup-card h2 {
+    font-family: 'Playfair Display', serif;
+    color: #4787b8;
+    font-size: 30px;
+    margin: 15px 0;
+}
+
+.popup-card p {
+    color: #789fbe;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+#playAgain {
+    background: linear-gradient(135deg,#386f9e,#568dbb);
+
+    border: 2px solid #315f86;
+    border-radius: 25px;
+
+    padding: 13px 30px;
+
+    color: white;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#playAgain:hover {
+    background: #2f638e;
+    transform: translateY(-3px);
+}
+
+@keyframes popUp {
+    from {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes bounce {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-12px);
+    }
+}
+
+
+/* Confetti */
+
+.confetti-container {
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+    overflow: hidden;
+
+    z-index: 20;
+}
+
+.confetti {
+    position: absolute;
+    top: -20px;
+
+    width: 10px;
+    height: 15px;
+
+    border-radius: 3px;
+
+    animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+
+/* Responsive */
+
+@media(max-width: 450px) {
+
+    .container {
+        width: 90%;
+        padding: 25px 20px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    .cell {
+        height: 75px;
+    }
+
+}

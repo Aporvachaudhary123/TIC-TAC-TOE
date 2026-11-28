@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dreamy Tic Tac Toe</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="decoration">୨୧</div>
+
+        <h1>Tic Tac Toe</h1>
+
+        <p class="subtitle">A little game of love ♡</p>
+
+        <div class="players">
+
+            <div class="player active" id="playerX">
+                <span class="symbol">X</span>
+                <span>Player X</span>
+            </div>
+
+            <div class="vs">VS</div>
+
+            <div class="player" id="playerO">
+                <span class="symbol">O</span>
+                <span>Player O</span>
+            </div>
+
+        </div>
+
+        <div id="status">Player X's Turn ♡</div>
+
+        <div class="game">
+
+            <button class="cell"></button>
+            <button class="cell"></button>
+            <button class="cell"></button>
+
+            <button class="cell"></button>
+            <button class="cell"></button>
+            <button class="cell"></button>
+
+            <button class="cell"></button>
+            <button class="cell"></button>
+            <button class="cell"></button>
+
+        </div>
+
+        <button id="reset">↻ Restart Game</button>
+
+        <p class="footer">made with love ♡</p>
+
+    </div>
+
+
+    <!-- Winner Popup -->
+
+    <div class="result-popup" id="resultPopup">
+
+        <div class="popup-card">
+
+            <div class="trophy" id="trophy">🏆</div>
+
+            <h2 id="resultTitle">You Won!</h2>
+
+            <p id="resultMessage">
+                Congratulations! ♡
+            </p>
+
+            <button id="playAgain">
+                Play Again ♡
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- Confetti -->
+
+    <div class="confetti-container" id="confetti"></div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
